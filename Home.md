@@ -19,3 +19,9 @@
 - (login srv) start listen world server for (client)
 - (login srv) create (listen addr) => (select world id) map
 - (client) connect to (listen addr)
+
+```go
+func (s *Server) ResolveActualAddr() (*net.TCPAddr, error) {
+    // ここで actual の接続先を決める
+}
+```
