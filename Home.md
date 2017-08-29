@@ -17,6 +17,8 @@
 - (login srv) start listen world server for (client)
 - (login srv) create (listen addr) => (select world id) map
 - (client) connect to (listen addr)
+- (world srv) resolve actual addr using (listen addr) => (select world id) => (actual addr)
+- done.
 
 ```go
 func (s *Server) ResolveActualAddr() (*net.TCPAddr, error) {
