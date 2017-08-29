@@ -1,10 +1,8 @@
-## proxyが内部で保持するもの
-- (login srv) map[WorldServerId]ActualAddr
-- (world srv) map[ChannelServerId]ActualAddr
-
 ## managerが保つデータ
-- 各サーバーの listen port
-- ↑にある acutual addr へのmap（取得は login serverだけど、使うのは world serverなど）
+- (listen addr) => (select world id) map
+- (select world id) => (actual addr) map
+  - map[WorldServerId]ActualAddr
+  - map[ChannelServerId]ActualAddr
 
 ## managing data の受け渡しの流れ
 （仕様）managing dataは大規模なメンテナンスでもない限り、変更されることはない
