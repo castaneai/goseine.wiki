@@ -1,5 +1,7 @@
 ## goroutines
 - main (signal handling)
+
+## Server goroutines
 - server serv forever
 - recv from clients
 - send to clients
