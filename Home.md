@@ -1,5 +1,5 @@
 ## managerが保つデータ
-- (listen addr) => (select world id) map
+- (client ip) => (select world id) map
 - (select world id) => (actual addr) map
   - map[WorldServerId]ActualAddr
   - map[ChannelServerId]ActualAddr
@@ -14,10 +14,9 @@
 ## client が接続を切り替える流れ
 - (login srv) create (select world id) => (actual addr) map
 - (client) send select world packet
-- (login srv) start listen world server for (client)
-- (login srv) create (listen addr) => (select world id) map
-- (client) connect to (listen addr)
-- (world srv) resolve actual addr using (listen addr) => (select world id) => (actual addr)
+- (login srv) create (client ip) => (select world id) map
+- (client) connect to (world srv)
+- (world srv) resolve actual addr using (client addr) => (select world id) => (actual addr)
 - done.
 
 ```go
