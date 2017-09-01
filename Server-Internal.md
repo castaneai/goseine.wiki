@@ -1,12 +1,10 @@
 ## goroutines
 - main (signal handling)
+- accept clients
 
-## Server goroutines
-- server serv forever
-- recv from clients
-- send to clients
-- recv from actual
-- send to actual
+## proxy goroutines
+- pipe (local conn -> actual conn)
+- pipe (actual conn -> local conn)
 
 ## channel
 - signal chan (OS -> server): sigterm などのシグナル受信用
